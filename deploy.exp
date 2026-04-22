@@ -1,0 +1,60 @@
+#!/usr/bin/expect -f
+
+set timeout 300
+set host "8.148.151.15"
+set user "root"
+set pass "~38Y!Q4EdtXY-9@"
+set local_dist "dist/"
+set local_conf "nginx.conf"
+set remote_path "/var/www/petpal"
+
+# 1. 创建远程目录
+spawn ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no -o StrictHostKeyChecking=no $user@$host "mkdir -p $remote_path"
+expect {
+    "password:" {
+        send "$pass\r"
+    }
+}
+expect eof
+
+# 2. 上传 dist 目录 (先打包提高传输效率)
+spawn tar -czf dist.tar.gz -C $local_dist .
+expect eof
+
+spawn scp -o PreferredAuthentications=password -o PubkeyAuthentication=no -o StrictHostKeyChecking=no dist.tar.gz $user@$host:$remote_path
+expect {
+    "password:" {
+        send "$pass\r"
+    }
+}
+expect eof
+
+# 3. 上传 nginx.conf
+spawn scp -o PreferredAuthentications=password -o PubkeyAuthentication=no -o StrictHostKeyChecking=no $local_conf $user@$host:$remote_path
+expect {
+    "password:" {
+        send "$pass\r"
+    }
+}
+expect eof
+
+# 4. 远程执行：解压、安装 nginx、配置并重启
+spawn ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no -o StrictHostKeyChecking=no $user@$host "
+    apt-get update && apt-get install -y nginx &&
+    mkdir -p $remote_path/dist &&
+    tar -xzf $remote_path/dist.tar.gz -C $remote_path/dist &&
+    cp $remote_path/nginx.conf /etc/nginx/sites-available/petpal &&
+    ln -sf /etc/nginx/sites-available/petpal /etc/nginx/sites-enabled/default &&
+    nginx -t &&
+    systemctl restart nginx
+"
+expect {
+    "password:" {
+        send "$pass\r"
+    }
+}
+expect eof
+
+# 清理本地临时文件
+spawn rm dist.tar.gz
+expect eof

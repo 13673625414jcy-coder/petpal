@@ -1,0 +1,98 @@
+// Dark Mode Variables
+:root {
+  --app-bg: #0f1012; /* 更深的背景色，接近黑色 */
+  --sidebar-bg: #1a1b1e;
+  --card-bg: #1e1f23;
+  --card-border: #2c2d33;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #909399;
+  --text-disabled: #606266;
+  
+  --brand-color: #e6a23c; /* 金黄色 */
+  --brand-color-hover: #cf9236;
+  --brand-color-bg: rgba(230, 162, 60, 0.1);
+  
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3c3d42;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4e4f55;
+}
+
+/* Element Plus Overrides for Dark Mode */
+.el-button--primary {
+  --el-button-bg-color: var(--brand-color);
+  --el-button-border-color: var(--brand-color);
+  --el-button-hover-bg-color: var(--brand-color-hover);
+  --el-button-hover-border-color: var(--brand-color-hover);
+  color: #1a1b1e; /* Dark text on brand color button */
+  font-weight: 600;
+}
+
+.el-button--primary.is-plain {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: var(--brand-color);
+  --el-button-text-color: var(--brand-color);
+  --el-button-hover-text-color: var(--brand-color);
+  --el-button-hover-bg-color: var(--brand-color-bg);
+  --el-button-hover-border-color: var(--brand-color);
+}
+
+.el-tag--warning {
+  --el-tag-bg-color: rgba(230, 162, 60, 0.1);
+  --el-tag-border-color: rgba(230, 162, 60, 0.2);
+  --el-tag-text-color: #e6a23c;
+}
+
+.el-tag--success {
+  --el-tag-bg-color: rgba(103, 194, 58, 0.1);
+  --el-tag-border-color: rgba(103, 194, 58, 0.2);
+  --el-tag-text-color: #67c23a;
+}
+
+.el-tag--info {
+  --el-tag-bg-color: rgba(144, 147, 153, 0.1);
+  --el-tag-border-color: rgba(144, 147, 153, 0.2);
+  --el-tag-text-color: #909399;
+}
+
+/* Input Styles */
+.el-input__wrapper, .el-textarea__inner {
+  background-color: #26272c !important;
+  box-shadow: none !important;
+  border: 1px solid #363840 !important;
+  color: var(--text-primary) !important;
+}
+
+.el-input__wrapper:hover, .el-textarea__inner:hover,
+.el-input__wrapper.is-focus, .el-textarea__inner:focus {
+  border-color: var(--brand-color) !important;
+}
